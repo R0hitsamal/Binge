@@ -21,40 +21,10 @@ router.post(
   "/uploadVideo",
   isLogin,
   isAdmin,
-  (req, res, next) => {
-    console.log('[ROUTER] Auth passed, about to call multer');
-    next();
-  },
   upload.fields([
-    { name: "video", maxCount: 1 },
-    { name: "thumbnail", maxCount: 1 }
-  ]),
-  (err, req, res, next) => {
-    // Multer error handler - must be placed right after upload middleware
-    if (err) {
-      console.error('[MULTER ERROR] Full error:', {
-        message: err.message,
-        code: err.code,
-        status: err.status,
-        field: err.field,
-        toString: err.toString()
-      });
-      return res.status(400).json({ 
-        message: "File upload failed: " + (err.message || err.toString() || 'Unknown error'),
-        error: err.code || 'UPLOAD_ERROR'
-      });
-    }
-    next();
-  },
-  (req, res, next) => {
-    console.log('[ROUTER] After multer middleware');
-    console.log('[ROUTER] req.files:', req.files ? 'Present' : 'MISSING');
-    console.log('[ROUTER] req.body:', req.body);
-    if (req.files) {
-      console.log('[ROUTER] Files available:', Object.keys(req.files));
-    }
-    next();
-  },
+  { name: "video", maxCount: 1 },
+  { name: "thumbnail", maxCount: 1 }
+]),
   uploadVideo,
 );
 

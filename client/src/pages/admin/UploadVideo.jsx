@@ -43,37 +43,17 @@ const UploadVideo = () => {
 
       const fd = new FormData();
       
-      // Verify files before appending
-      console.log('=== FormData Construction ===');
-      console.log('videoFile:', {
-        name: videoFile.name,
-        type: videoFile.type,
-        size: videoFile.size,
-        isFile: videoFile instanceof File
-      });
-      
-      if (thumbFile) {
-        console.log('thumbFile:', {
-          name: thumbFile.name,
-          type: thumbFile.type,
-          size: thumbFile.size,
-          isFile: thumbFile instanceof File
-        });
-      }
-      
       fd.append('video', videoFile);
       fd.append('title', values.title);
       fd.append('description', values.description);
       fd.append('category', values.category);
       if (thumbFile) fd.append('thumbnail', thumbFile);
       
-      // Log FormData entries
       console.log('FormData entries:');
       for (let pair of fd.entries()) {
         console.log(`  ${pair[0]}:`, pair[1] instanceof File ? `File(${pair[1].name})` : pair[1]);
       }
-      console.log('============================\n');
-
+      
       try {
         const response = await videoAPI.upload(fd, {
           onUploadProgress: (progressEvent) => {
