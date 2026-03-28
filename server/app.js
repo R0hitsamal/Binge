@@ -12,21 +12,22 @@ dotenv.config();
 
 const app = express();
 
-// Configure middleware in correct order
-// Only parse JSON for non-multipart requests
-app.use((req, res, next) => {
-  // Skip JSON parsing for file upload endpoints
-  if (req.path === '/api/video/uploadVideo' && req.method === 'POST') {
-    return next();
-  }
-  express.json()(req, res, next);
-});
-
-app.use(express.urlencoded({ extended: true }));
-app.use(cors());
+app.use(express.json())
+app.use(
+  cors({
+    origin: [
+      "https://binge-streamming.vercel.app",
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+    ],
+    credentials: true,
+  }),
+);
 
 DbConnection();
-
+app.get("/", (req,res)=>{
+  res.send("Hello")
+})
 app.use("/api/auth", userRouter);
 app.use("/api/video", videoRouter);
 app.use("/api/comments", commentRouter);
